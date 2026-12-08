@@ -31,7 +31,10 @@ int main() {
 	while (1) {
 		// TODO:
 		// read requests from serverFIFO
-
+		ssize_t n=read(server, &req, sizeof(req)); 
+		if (n != sizeof(req)){
+			continue; 
+		}
 
 
 
@@ -44,8 +47,13 @@ int main() {
 		// close target FIFO after writing the message
 
 
-
-
+		target=open(req.target, 1); 
+		if(target<0){
+			perror("open target FIFO"); 
+			continue; 
+		}
+		write(target, &req, sizeof(req)); 
+		close(target); 
 
 
 

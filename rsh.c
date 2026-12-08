@@ -32,6 +32,26 @@ void sendmsg (char *user, char *target, char *msg) {
 	// by creating the message structure and writing it to server's FIFO
 
 
+	struct message req; 
+	memset(&req, 0, sizeof(req)); 
+	strncpy(req.source, user, sizeof(req.source) - 1); 
+	strncpy(req.target, target, sizeof(req.target) -1); 
+	strncpy(req.msg, msg, sizeof(req.msg)-1); 
+
+
+
+
+
+
+	int serverfd=open("serverFIFO", 1); 
+	if(serverfd<0){
+		perror("open serverFIFO"); 
+		return; 
+	}
+	write(serverfd, &req, sizeof(req)); 
+	close(serverfd); 
+}
+
 
 
 
@@ -48,6 +68,31 @@ void* messageListener(void *arg) {
 	// following format
 	// Incoming message from [source]: [message]
 	// put an end of line at the end of the message
+
+	struct message incoming; 
+
+
+	int fd=open(uName, O_RDWR); 
+	if(fd<0){
+		perror("open own FIFO"); 
+		pthread_exit((void*)1); 
+	}
+
+
+
+	while (1) {
+		ssize_t n=read(fd, &incoming, sizeof(incoming)); 
+		if (n == sizeof(incoming)){
+			printf("Incoming message from %s: %s\n", incoming.source, incoming.msg); 
+			fflush(stdout); 
+		}
+	}
+
+
+
+
+
+
 
 
 
@@ -86,7 +131,8 @@ int main(int argc, char **argv) {
     // TODO:
     // create the message listener thread
 
-
+	pthread_t tid;
+	pthread_create(&tid, NULL, messageListener, NULL); 
 
 
 
