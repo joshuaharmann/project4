@@ -6,6 +6,7 @@
 #include <string.h>
 #include <fcntl.h>
 #include <pthread.h>
+#include <signal.h>
 
 #define N 13
 
@@ -56,9 +57,6 @@ void sendmsg (char *user, char *target, char *msg) {
 
 
 
-
-
-}
 
 void* messageListener(void *arg) {
 	// TODO:
@@ -173,7 +171,18 @@ int main(int argc, char **argv) {
 
 
 
+		char *target=strtok(NULL, " "); 
+		if(target==NULL) {
+			printf("sendmsg: you have to specify target user\n"); 
+			continue;
+		}
 
+		char *msg=strtok(NULL, ""); 
+		while (msg!=NULL && *msg == ' '); 
+		if (msg==NULL || *msg == '\0'){
+			printf("sendmsg: you have to enter a message\n"); 
+			continue; 
+		}
 
 
 
