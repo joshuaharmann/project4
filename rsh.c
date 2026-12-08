@@ -178,14 +178,16 @@ int main(int argc, char **argv) {
 		}
 
 		char *msg=strtok(NULL, ""); 
-		while (msg!=NULL && *msg == ' '); 
+		while (msg!=NULL && *msg == ' '){
+			msg++;
+		}
 		if (msg==NULL || *msg == '\0'){
 			printf("sendmsg: you have to enter a message\n"); 
 			continue; 
 		}
 
 
-		sendmsg9(uName,target,msg);
+		sendmsg(uName,target,msg);
 
 
 		continue;
