@@ -47,7 +47,7 @@ int main() {
 		// close target FIFO after writing the message
 
 
-		target=open(req.target, 1); 
+		target=open(req.target, O_WRONLY); 
 		if(target<0){
 			perror("open target FIFO"); 
 			continue; 
